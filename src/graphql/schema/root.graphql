@@ -1,0 +1,36 @@
+type Query {
+  tickets(
+    status: TicketStatus
+    priority: Priority
+    assigneeId: ID
+    slaState: SLAState
+    take: Int
+    cursor: String
+  ): TicketConnection!
+
+  ticket(id: ID!): Ticket
+
+  dashboard: TicketDashboard!
+
+  users(role: UserRole): [User!]!
+
+  holidays: [Holiday!]!
+
+  me: User
+}
+
+type Mutation {
+  createTicket(title: String!, description: String!, priority: Priority!): Ticket!
+
+  assignTicket(ticketId: ID!, assigneeId: ID!): Ticket!
+
+  changeTicketStatus(ticketId: ID!, status: TicketStatus!): Ticket!
+
+  addComment(ticketId: ID!, content: String!): Comment!
+
+  resolveTicket(ticketId: ID!): Ticket!
+
+  register(name: String!, email: String!, password: String!, role: UserRole!): AuthPayload!
+
+  login(email: String!, password: String!): AuthPayload!
+}
