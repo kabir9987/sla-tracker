@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "start": "node dist/server.js",
-    "build": "tsc -p tsconfig.json && mkdir -p dist/graphql/schema && cp src/graphql/schema/*.graphql dist/graphql/schema/",
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs'); fs.mkdirSync('dist/graphql/schema',{recursive:true}); for (const file of fs.readdirSync('src/graphql/schema').filter((name)=>name.endsWith('.graphql'))) fs.copyFileSync('src/graphql/schema/'+file,'dist/graphql/schema/'+file);\"",
     "gendb": "prisma generate && prisma migrate deploy",
     "migrate:dev": "prisma migrate dev",
     "seed": "tsx prisma/seed.ts",

@@ -150,7 +150,7 @@ interface ClampedCursor extends CalendarCursor {
  * business day, it is returned unchanged (as minutesOfDay).
  */
 function clampToBusinessStart(parts: ZonedDateParts, holidays: ReadonlySet<string>): ClampedCursor {
-  let { year, month, day } = parts;
+  const { year, month, day } = parts;
   const minutesOfDay = parts.hour * 60 + parts.minute;
 
   if (!isBusinessDay(year, month, day, holidays)) {
